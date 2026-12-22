@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared shores · Cable ownership</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="map" aria-label="Submarine cable globe"></main>
+<aside>
+<a href="index.html" style="color:#99ebe3">← 3D seabed</a><header>04 &nbsp; / &nbsp; INTERNET GEOGRAPHIES</header>
+<h1>Shared shores</h1>
+<p>Marseille and Tuas each land 14 cable systems. How often do the same technology companies appear among their owners?</p>
+<nav aria-label="Compare landing sites">
+<button aria-pressed="true">World</button><button>Marseille</button><button>Tuas</button>
+</nav>
+<div id="summary" aria-live="polite">Loading the globe… Check your connection if this message persists.</div>
+<label for="company">Filter by listed owner</label>
+<select id="company"><option value="">All systems</option><option>Google</option><option>Meta</option><option>Microsoft</option><option>Amazon</option></select>
+<div id="legend"></div>
+<label for="system">Inspect a cable</label>
+<select id="system"></select>
+<div id="details" aria-live="polite"></div>
+<hr>
+<label><input id="depth" type="checkbox" checked> Seabed contours</label>
+<div class="range"></div>
+<small>100 m &nbsp; · &nbsp; 1,000 m &nbsp; · &nbsp; 4,000–8,250 m</small>
+<p>Drag to rotate. Scroll to zoom. Click a line for ownership or a white dot for its landing count.</p>
+<details><summary>How to read the data</summary>
+<p>Each system counts once, including planned and unknown statuses. Shared means two of the four firms are listed. Other includes telecom consortia. A company filter includes shared systems. Ownership says little about capacity or traffic.</p>
+<p>Dots appear at regional scales. Larger dots indicate 3–7 and 8+ systems across all owners. Routes are schematic. Contours show seabed elevation, not cable burial depth.</p>
+<small>Ownership project · GMRT Grid · Natural Earth 1:50m</small></details>
+</aside>
+<script src="marine-cables-data.js"></script>
+<script type="module">
+import * as gl from 'https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs';
+start(gl);
+</script>
+<script src="map.js"></script>
+</body></html>

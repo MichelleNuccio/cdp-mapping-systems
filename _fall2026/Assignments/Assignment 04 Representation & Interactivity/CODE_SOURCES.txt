@@ -4,12 +4,20 @@ Brief
 https://designpractices.org/assignments/04-representation/
 
 Authorship
-OpenAI Codex generated the HTML, CSS, JavaScript application, notebook and
+For comparison.html, OpenAI Codex generated the HTML, CSS, JavaScript application, notebook and
 documentation from the course brief and the user's existing project. Codex
 also ran the comparison and tested the page in Chrome. This is an AI-generated
 worked example. No independent student implementation or peer review is claimed.
 
-Method
+3D globe
+The main page adapts the existing Marine Cables viewer from the user's
+Internet/presentation/maps/1.Ownership/preview project. Codex extracted the
+cable view from index.html, preview.css and preview.js, enabled the globe
+and seabed at startup and added the link to the comparison. The original
+viewer supplies the Canvas projection, GMRT mesh, bilinear depth sampling,
+cable profiles and temporal controls. The 4x default is a visual scale.
+
+Comparison method
 Tutorial 08 in this repository supplied the globe design, WGS84 GeoJSON
 conversion, owner colours and step expressions for depth and landing counts.
 The page uses the MapLibre GL JS 6 browser module and stylesheet from unpkg.

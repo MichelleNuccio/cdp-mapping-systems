@@ -1,39 +1,72 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shared shores · Cable ownership</title>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css">
-</head><body>
-<main id="map" aria-label="Submarine cable globe"></main>
-<aside>
-<header>04 &nbsp; / &nbsp; INTERNET GEOGRAPHIES</header>
-<h1>Shared shores</h1>
-<p>Marseille and Tuas each land 14 cable systems. How often do the same technology companies appear among their owners?</p>
-<nav aria-label="Compare landing sites">
-<button aria-pressed="true">World</button><button>Marseille</button><button>Tuas</button>
-</nav>
-<div id="summary" aria-live="polite">Loading the globe… Check your connection if this message persists.</div>
-<label for="company">Filter by listed owner</label>
-<select id="company"><option value="">All systems</option><option>Google</option><option>Meta</option><option>Microsoft</option><option>Amazon</option></select>
-<div id="legend"></div>
-<label for="system">Inspect a cable</label>
-<select id="system"></select>
-<div id="details" aria-live="polite"></div>
-<hr>
-<label><input id="depth" type="checkbox" checked> Seabed contours</label>
-<div class="range"></div>
-<small>100 m &nbsp; · &nbsp; 1,000 m &nbsp; · &nbsp; 4,000–8,250 m</small>
-<p>Drag to rotate. Scroll to zoom. Click a line for ownership or a white dot for its landing count.</p>
-<details><summary>How to read the data</summary>
-<p>Each system counts once, including planned and unknown statuses. Shared means two of the four firms are listed. Other includes telecom consortia. A company filter includes shared systems. Ownership says little about capacity or traffic.</p>
-<p>Dots appear at regional scales. Larger dots indicate 3–7 and 8+ systems across all owners. Routes are schematic. Contours show seabed elevation, not cable burial depth.</p>
-<small>Ownership project · GMRT Grid · Natural Earth 1:50m</small></details>
-</aside>
-<script src="marine-cables-data.js"></script>
-<script type="module">
-import * as gl from 'https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs';
-start(gl);
-</script>
-<script src="map.js"></script>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marine Cables · Ownership</title>
+<link rel="stylesheet" href="preview.css?v=light-chart-caption">
+<script defer src="marine-cables-data.js"></script>
+<script defer src="preview.js?v=static-orbits"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="layer">04 · Representation &amp; Interactivity</p><h1 id="map-title">Marine Cables</h1></div>
+    <div class="view-controls">
+      <a href="comparison.html">Marseille / Tuas</a>
+      <button id="fold" type="button" aria-pressed="true">Unfold</button>
+      <button id="seabed" type="button" aria-pressed="false">3D seabed</button>
+      <button disabled id="relief" type="button" aria-pressed="false">3D relief</button>
+      <button id="reset" type="button">Reset view</button>
+    </div>
+  </header>
+  <form id="filters">
+    <label>Cable <input id="query" type="search" placeholder="Search by name"></label>
+    <label>Ownership <select id="owner"><option value="">All</option></select></label>
+    <label>Status <select id="status"><option value="">All</option><option value="In service">In service</option><option value="Planned">Planned</option><option value="Unknown">Unknown</option></select></label>
+    <label>Select cable <select id="cable"><option value="">None</option></select></label>
+  </form>
+  <section id="seabed-controls" class="seabed-controls" hidden>
+    <label>Vertical exaggeration <input id="exaggeration" type="range" min="1" max="10" value="4"></label>
+    <output id="exaggeration-value" for="exaggeration">4×</output>
+    <p>GMRT · Estimated seabed depth along routes</p>
+  </section>
+  <section class="map" aria-label="Interactive map of internet networks">
+    <canvas id="map" tabindex="0" aria-label="Submarine cable routes. Use the arrow keys to rotate the globe or select a cable to explore a route."></canvas>
+    <div class="zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button></div>
+    <p id="count" aria-live="polite"></p>
+  </section>
+  <section id="profile" hidden>
+    <h2>Estimated seabed profile</h2>
+    <canvas id="profile-chart" role="img" aria-label="Estimated seabed depth along the selected cable"></canvas>
+    <p id="profile-summary"></p>
+  </section>
+  <footer>
+    <section class="cable-key"><h2>Owners reported by TeleGeography</h2><ul id="legend"></ul></section>
+    <section class="cable-key"><h2>Symbols and routes</h2><p>+ · Landing point<br>Solid · Single owner or neutral group<br>Dashed · Mixed ownership<br>Dotted · Planned<br>Faint · Unknown status</p><p>GMRT bathymetry · 100 m intervals to −1,000 m, then 250 m intervals to −8,250 m<br>Coastlines · Natural Earth</p></section>
+    <section id="details" aria-live="polite"><h2 id="name">Select a route</h2><p id="info">Click or tap to select. Drag to move, and scroll or use the buttons to zoom.</p><a id="source" target="_blank" rel="noopener" hidden>TeleGeography record</a></section>
+  </footer>
+  <section id="cable-timeline" class="timeline" aria-label="Cable timeline">
+    <div class="timeline-stats">
+      <div><span>Year</span><output id="timeline-readout" for="timeline-year">All</output></div>
+      <div><span>Kilometers in service</span><output id="timeline-km" for="timeline-year">—</output></div>
+    </div>
+    <div class="timeline-controls">
+      <button id="timeline-play" type="button">Play</button>
+      <button id="timeline-all" type="button" aria-pressed="true">All years</button>
+      <label for="timeline-year">Year <input id="timeline-year" type="range" step="1" aria-describedby="timeline-note"></label>
+    </div>
+    <p id="timeline-note">The timeline uses reported service dates. Dotted routes show planned cables. Cables without a date appear in All years.</p>
+    <p class="timeline-note">The total includes cables with a reported year and length. Filters do not change the total.</p>
+  </section>
+  <section id="cable-chart" aria-labelledby="cable-chart-title">
+    <h2 id="cable-chart-title">Cable length by activation year</h2>
+    <p id="cable-chart-note">Each line represents a cable. The nonlinear scale makes shorter cables easier to see. Colors indicate ownership, and fainter lines indicate planned cables.</p>
+    <div class="cable-chart-scroll">
+      <svg id="cable-chart-plot" viewBox="0 0 1660 310" tabindex="0" aria-labelledby="cable-chart-title" aria-describedby="cable-chart-note"></svg>
+    </div>
+    <p id="cable-chart-status" aria-live="polite"></p>
+  </section>
+</main>
+</body>
+</html>
