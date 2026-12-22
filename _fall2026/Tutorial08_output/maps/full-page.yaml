@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://docs.maplibre-yaml.org/schema/latest/map.schema.json
+type: map
+id: full-page
+config:
+  mapStyle: "./style.json"
+  center: [-32, 24]
+  zoom: 1.9
+controls:
+  navigation: {enabled: true, position: bottom-right}
+layers:
+  - id: depth
+    label: "Bathymetry"
+    type: "line"
+    legend: false
+    source: {"type": "geojson", "url": "data/depth.geojson"}
+    paint: {"line-color": ["step", ["get", "metres"], "#86bbcb", 1000, "#5084a6", 4000, "#335678"], "line-width": 0.45}
+  - id: coast
+    label: "Coastlines"
+    type: "line"
+    legend: false
+    source: {"type": "geojson", "url": "data/coast.geojson"}
+    paint: {"line-color": "#bbced7", "line-width": 0.8}
+  - id: cables
+    label: "Submarine cables"
+    type: "line"
+    legend: false
+    source: {"type": "geojson", "url": "data/cables.geojson"}
+    paint: {"line-color": ["get", "color"], "line-width": 1.4}
+    interactive: {"hover": {"cursor": "pointer"}, "click": {"popup": [{"p": [{"str": "Cable \u00b7 "}, {"property": "name"}]}, {"p": [{"str": "Owners \u00b7 "}, {"property": "owners"}]}]}}
+  - id: landings
+    label: "Landing points"
+    type: "circle"
+    legend: false
+    source: {"type": "geojson", "url": "data/landings.geojson"}
+    paint: {"circle-radius": ["step", ["get", "count"], 2, 3, 4, 8, 7], "circle-color": ["step", ["get", "count"], "#b7e5ef", 3, "#ffcb68", 8, "#ff775e"], "circle-stroke-color": "#081421", "circle-stroke-width": 0.8}
+    interactive: {"hover": {"cursor": "pointer"}, "click": {"popup": [{"p": [{"str": "Landing \u00b7 "}, {"property": "name"}]}, {"p": [{"str": "Cable count \u00b7 "}, {"property": "count"}]}]}}
+    minzoom: 2

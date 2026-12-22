@@ -1,0 +1,117 @@
+[
+  {
+    "id": "depth",
+    "label": "Bathymetry",
+    "type": "line",
+    "legend": false,
+    "source": {
+      "type": "geojson",
+      "url": "data/depth.geojson"
+    },
+    "paint": {
+      "line-color": "#507d95",
+      "line-width": 0.45
+    }
+  },
+  {
+    "id": "coast",
+    "label": "Coastlines",
+    "type": "line",
+    "legend": false,
+    "source": {
+      "type": "geojson",
+      "url": "data/coast.geojson"
+    },
+    "paint": {
+      "line-color": "#bbced7",
+      "line-width": 0.8
+    }
+  },
+  {
+    "id": "cables",
+    "label": "Submarine cables",
+    "type": "line",
+    "legend": false,
+    "source": {
+      "type": "geojson",
+      "url": "data/cables.geojson"
+    },
+    "paint": {
+      "line-color": "#dddddd",
+      "line-width": 1.4
+    },
+    "interactive": {
+      "hover": {
+        "cursor": "pointer"
+      },
+      "click": {
+        "popup": [
+          {
+            "p": [
+              {
+                "str": "Cable · "
+              },
+              {
+                "property": "name"
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "str": "Owners · "
+              },
+              {
+                "property": "owners"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "landings",
+    "label": "Landing points",
+    "type": "circle",
+    "legend": false,
+    "source": {
+      "type": "geojson",
+      "url": "data/landings.geojson"
+    },
+    "paint": {
+      "circle-radius": 2,
+      "circle-color": "#fff"
+    },
+    "interactive": {
+      "hover": {
+        "cursor": "pointer"
+      },
+      "click": {
+        "popup": [
+          {
+            "p": [
+              {
+                "str": "Landing · "
+              },
+              {
+                "property": "name"
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "str": "Cable count · "
+              },
+              {
+                "property": "count"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "minzoom": 2
+  }
+]

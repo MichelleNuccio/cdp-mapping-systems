@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean networks | Submarine cables</title>
+<meta name="description" content="Explore submarine cable ownership, landings and seabed depth.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/ocean.css">
+<script type="importmap">
+{"imports":{"maplibre-gl":"https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs"}}
+</script>
+<script type="module" src="https://unpkg.com/@maplibre-yaml/core@0.10/register.js"></script>
+</head><body>
+<ml-map src="maps/full-page.yaml">
+<section slot="top-left">
+<small>08 / OCEAN NETWORKS</small><h1>Submarine cables</h1>
+<details><summary>Read the map</summary>
+<p>Click a route or landing. Drag to rotate.</p>
+<div id="key"></div>
+<p>Landings · 1–2 / 3–7 / 8+ cables<br>Depth · &lt;1 / 1–4 / 4+ km</p>
+<small>Ownership project · GMRT Grid · Natural Earth<br>Schematic routes</small>
+</details></section></ml-map>
+<script>
+fetch("data/key.json").then(r=>r.json()).then(colors=>{
+ for(const [name,color] of Object.entries(colors)){
+  const row=document.createElement("div");
+  row.style.color=color;
+  row.textContent="━  "+name;
+  document.querySelector("#key").append(row);
+ }
+});
+</script></body></html>
