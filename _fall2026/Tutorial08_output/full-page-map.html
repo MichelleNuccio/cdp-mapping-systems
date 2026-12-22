@@ -3,14 +3,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ocean networks | Submarine cables</title>
 <meta name="description" content="Explore submarine cable ownership, landings and seabed depth.">
+<!-- Load the map controls first so our own stylesheet can override them. -->
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
 <link rel="stylesheet" href="css/ocean.css">
+<!-- Tell the YAML component where to find the MapLibre module. -->
 <script type="importmap">
 {"imports":{"maplibre-gl":"https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs"}}
 </script>
 <script type="module" src="https://unpkg.com/@maplibre-yaml/core@0.10/register.js"></script>
 </head><body>
+<!-- The YAML file supplies the camera, basemap and interactive layers. -->
 <ml-map src="maps/full-page.yaml">
+<!-- Place a collapsible reading guide over the map. -->
 <section slot="top-left">
 <small>08 / OCEAN NETWORKS</small><h1>Submarine cables</h1>
 <details><summary>Read the map</summary>
@@ -20,12 +24,14 @@
 <small>Ownership project · GMRT Grid · Natural Earth<br>Schematic routes</small>
 </details></section></ml-map>
 <script>
-fetch("data/key.json").then(r=>r.json()).then(colors=>{
- for(const [name,color] of Object.entries(colors)){
-  const row=document.createElement("div");
-  row.style.color=color;
-  row.textContent="━  "+name;
-  document.querySelector("#key").append(row);
- }
+// Use the same palette as the cable classification in 08.3.
+fetch("data/key.json").then(response => response.json()).then(colors => {
+  // Add a coloured line and label for every ownership category.
+  for (const [name, color] of Object.entries(colors)) {
+    const row = document.createElement("div");
+    row.style.color = color;
+    row.textContent = "━  " + name;
+    document.querySelector("#key").append(row);
+  }
 });
 </script></body></html>
